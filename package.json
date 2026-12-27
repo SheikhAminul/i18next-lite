@@ -1,7 +1,7 @@
 {
 	"name": "i18next-lite",
 	"version": "2.2.26",
-	"description": "Lightweight and super simple i18n/internationalization module for React.",
+	"description": "[DEPRECATED] Use textlate instead: https://www.npmjs.com/package/textlate - Lightweight and super simple i18n/internationalization module for React.",
 	"main": "lib/index.js",
 	"types": "lib/index.d.ts",
 	"scripts": {

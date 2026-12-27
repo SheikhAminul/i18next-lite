@@ -5,12 +5,91 @@ i18next-lite<br>
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/SheikhAminul/i18next-lite/blob/main/LICENSE)
 ================
 
+> [!WARNING]
+> **i18next-lite is deprecated. Its official successor is [textlate](https://www.npmjs.com/package/textlate).**
+>
+> i18next-lite is no longer being developed. New projects should start with textlate, and existing projects are encouraged to migrate.
+>
+> ```sh
+> npm i textlate
+> ```
+>
+> **[textlate on npm](https://www.npmjs.com/package/textlate)** · **[textlate on GitHub](https://github.com/SheikhAminul/textlate)** · **[Migration guide](#migrating-to-textlate)**
+
+
+## Migrating to textlate
+
+textlate is an i18n library for React 19 and Next.js App Router, from the same author. You write your text directly in your code instead of inventing keys. It also adds type-safe parameters, plurals, rich text, locale-aware formatting, on-demand loading of languages, and an optional command that translates your text with AI.
+
+It is a new library with a different API, not a drop-in replacement, but the concepts map closely:
+
+| i18next-lite | textlate |
+|---|---|
+| `<TranslationProvider translations={...}>` | `createI18n({ locales })` and `<I18nProvider i18n={i18n}>` |
+| `defaultLanguage='en'` | `sourceLocale: 'en'`, the language your code is written in |
+| `const translate = useTranslate()` | `const { translate } = useI18n()` |
+| `translate('hello', { userName })` | `translate('Hello {userName}', { userName })` |
+| `{{userName}}` | `{userName}` |
+| `configure({ language: 'es' })` | `setLocale('es')` |
+| `useTranslatorConfiguration().language` | `useI18n().locale` |
+| Automatic browser language detection | `detectors: [navigatorDetector()]` |
+
+To migrate:
+
+1.  Install textlate with `npm i textlate`. It requires React 19 or later and ships ES modules only.
+2.  Create an instance and replace `TranslationProvider` with `I18nProvider`:
+
+    ```jsx
+    import { Suspense } from 'react'
+    import { createI18n, navigatorDetector } from 'textlate'
+    import { I18nProvider } from 'textlate/react'
+
+    const i18n = createI18n({
+        sourceLocale: 'en',
+        locales: {
+            es: () => import('./locales/es.json'),
+            bn: () => import('./locales/bn.json')
+        },
+        detectors: [navigatorDetector()]
+    })
+
+    function App() {
+        return (
+            <Suspense fallback={null}>
+                <I18nProvider i18n={i18n}>
+                    <ExampleComponent />
+                </I18nProvider>
+            </Suspense>
+        )
+    }
+    ```
+
+3.  Replace each key in your components with the text itself: `translate('good_morning')` becomes `translate('Good morning.')`.
+4.  Convert your translation files. Each language gets one flat file that maps the source text to its translation, and the source language needs no file. You can reuse your existing translations:
+
+    ```json
+    {
+        "Hello {userName}": "Hola {userName}",
+        "Good morning.": "Buenos dias."
+    }
+    ```
+
+5.  Run `npx textlate extract` to sync the translation files with your code, then `npx textlate check` to find missing or invalid translations. When it passes, uninstall i18next-lite with `npm uninstall i18next-lite`.
+
+See the [textlate documentation](https://github.com/SheikhAminul/textlate#readme) for the full guide, including Next.js setup.
+
+
+## About i18next-lite
+
+The rest of this document is kept as a reference for existing i18next-lite users.
+
 i18next-lite is a lightweight and super simple i18n/internationalization module for React.  
 Why this? i18next-lite is specially designed only for React. Developed using modern React APIs. It is super simple, lightweight, fast and provides the necessary APIs to implement multiple language support.
 
 
 ## Table of Contents
 
+*   [Migrating to textlate](#migrating-to-textlate)
 *   [Features](#features)
 *   [Install](#install)
 *   [Usage](#usage)
@@ -31,6 +110,8 @@ Why this? i18next-lite is specially designed only for React. Developed using mod
 
 
 ## Install
+
+> i18next-lite is deprecated. For new projects, install [textlate](https://www.npmjs.com/package/textlate) instead: `npm i textlate`
 
 ```plaintext
 npm i i18next-lite
@@ -201,7 +282,7 @@ const translations = {
 
 ## Contributing
 
-You are welcome to contribute! If you are adding a feature or fixing a bug, please contribute to the [GitHub repository](https://github.com/SheikhAminul/i18next-lite/).
+i18next-lite is deprecated and no longer being developed. Contributions are welcome in its successor: please open issues and pull requests in the [textlate repository](https://github.com/SheikhAminul/textlate).
 
 
 ## License
